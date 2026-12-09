@@ -1,0 +1,34 @@
+name: Descargar miniaturas
+
+# Descarga las miniaturas de los anuncios (links temporales de Meta) y las guarda
+# en previews/<marca>/<creative_id>.jpg para que el reporte no dependa de links que caducan.
+on:
+  push:
+    paths:
+      - "data/**/miniaturas.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  descargar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python .github/scripts/descargar_miniaturas.py
+      - name: Guardar miniaturas en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add previews
+          if git diff --cached --quiet; then
+            echo "Sin miniaturas nuevas"
+          else
+            git commit -m "Miniaturas de anuncios actualizadas"
+            git push
+          fi
