@@ -1,0 +1,18 @@
+{
+ "hidalgo-tours": {
+  "grafico.png": "https://manual.hidalgotours.com/wp-content/uploads/2020/06/HT_Supergraphics.png",
+  "logo-blanco.png": "https://manual.hidalgotours.com/wp-content/uploads/2020/02/HT_ID_TIP_B_Negativo.png",
+  "logo-blanco-a.png": "https://manual.hidalgotours.com/wp-content/uploads/2020/04/HT_N_A.png"
+ },
+ "palacio-de-sal": {
+  "grafico.png": "https://manual.palaciodesal.com.bo/wp-content/uploads/2020/07/PDS_PATTERNS_3.png",
+  "elementos.png": "https://manual.palaciodesal.com.bo/wp-content/uploads/2021/03/PDS_ELEMENTOS-alta.png",
+  "logo-blanco.png": "https://manual.palaciodesal.com.bo/wp-content/uploads/2020/07/Isologotipo_tipologiaBneg.png",
+  "logo-blanco-a.png": "https://manual.palaciodesal.com.bo/wp-content/uploads/2020/07/TIPOLOG%C3%8DA-A_RGBNeg.png"
+ },
+ "jardines-de-uyuni": {
+  "grafico.jpg": "https://manual.jardinesdeuyuni.com/wp-content/uploads/2020/06/patterns.jpg",
+  "logo-blanco.png": "https://manual.jardinesdeuyuni.com/wp-content/uploads/2020/05/JDU_IDENTIFICADOR_B_NEG_2.png",
+  "logo-blanco-a.png": "https://manual.jardinesdeuyuni.com/wp-content/uploads/2020/05/JDU_IDENTIFICADOR_A_NEG_2.png"
+ }
+}
