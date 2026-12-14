@@ -26,29 +26,37 @@ a{color:var(--sky-2);font-weight:600}
 .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
 
 /* ---------- Hero: el espejo ---------- */
-.hero{background:var(--sky);color:#fff;position:relative;overflow:hidden}
+/* Color del banner por marca (se aplica con data-marca en <html>) */
+:root{--hero:var(--sky)}
+[data-marca="hidalgo-tours"]{--hero:#1D3A6E}
+[data-marca="palacio-de-sal"]{--hero:#6B3358}
+[data-marca="jardines-de-uyuni"]{--hero:#1E5A47}
+[data-marca="tika"]{--hero:#8A3A1C}
+[data-marca="mallku-cueva"]{--hero:#3F3A35}
+[data-marca="suenos-y-leyendas"]{--hero:#352C6B}
+.hero{background:var(--hero);transition:background-color .4s ease;color:#fff;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;opacity:.07;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64l28 16v32M28 64L0 80v32' fill='none' stroke='%23fff' stroke-width='1'/%3E%3C/svg%3E");}
 .hero .wrap{position:relative;padding-top:26px;padding-bottom:0}
 .bar{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
 .who{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.01em}
-.who small{display:block;font-family:var(--text);font-weight:500;font-size:13px;color:#B9C8E4;letter-spacing:0}
+.who small{display:block;font-family:var(--text);font-weight:500;font-size:13px;color:rgba(255,255,255,.74);letter-spacing:0}
 .pickers{display:flex;gap:10px;flex-wrap:wrap}
-.pickers label{display:block;font-size:12px;color:#B9C8E4;margin-bottom:3px}
+.pickers label{display:block;font-size:12px;color:rgba(255,255,255,.74);margin-bottom:3px}
 .pickers select{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:10px;padding:8px 12px;font-weight:600;min-width:180px}
 .pickers option{color:var(--ink)}
 .mirror{margin-top:34px;display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap}
 .mirror .figure{font-family:var(--display);font-weight:800;font-size:clamp(52px,9vw,104px);line-height:.9;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
 .mirror .cap{padding-bottom:10px;max-width:420px}
 .mirror .cap b{font-family:var(--display);font-size:20px;font-weight:700;display:block}
-.mirror .cap span{color:#C9D6EE;font-size:14px}
+.mirror .cap span{color:rgba(255,255,255,.8);font-size:14px}
 .horizon{height:1px;background:rgba(255,255,255,.55);margin-top:18px}
 .reflection{font-family:var(--display);font-weight:800;font-size:clamp(52px,9vw,104px);line-height:.9;letter-spacing:-.035em;transform:scaleY(-1);
   color:#fff;opacity:.16;height:.42em;overflow:hidden;filter:blur(1px);user-select:none;
   -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 85%);mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 85%)}
 .facts{display:flex;gap:34px;flex-wrap:wrap;padding:6px 0 26px;margin-top:-6px}
 .fact .v{font-family:var(--display);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
-.fact .l{font-size:13px;color:#B9C8E4}
+.fact .l{font-size:13px;color:rgba(255,255,255,.74)}
 
 /* ---------- Secciones ---------- */
 main{padding:44px 0 64px}
@@ -225,7 +233,7 @@ function writeHash(){const h=new URLSearchParams({marca:S.brand,mes:S.period});i
 
 async function start(){
   B=IDX.brands.find(b=>b.key===S.brand&&!b.soon)||IDX.brands.find(b=>b.key===IDX.default);
-  S.brand=B.key; fb.value=B.key;
+  S.brand=B.key; fb.value=B.key; document.documentElement.dataset.marca=B.key;
   fp.innerHTML=B.periods.map(p=>`<option value="${p.key}">${esc(p.label)}</option>`).join("");
   if(!B.periods.some(p=>p.key===S.period)) S.period=B.default_period;
   fp.value=S.period;
