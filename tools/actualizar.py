@@ -3,11 +3,11 @@
 
 Uso (desde la raíz del repositorio):
 
-  python3 tools/actualizar.py importar --campanas F [F ...] --anuncios F [F ...] \
+  python3 tools/actualizar.py --marca MARCA importar --campanas F [F ...] --anuncios F [F ...] \
       --semana F [F ...] --activos F [F ...]
-  python3 tools/actualizar.py faltantes            # creativos / videos / imágenes que hay que pedir a Meta
-  python3 tools/actualizar.py importar --creativos F [...] --videos F [...] --imagenes F [...]
-  python3 tools/actualizar.py construir --hoy AAAA-MM-DD
+  python3 tools/actualizar.py --marca MARCA faltantes            # creativos / videos / imágenes que hay que pedir a Meta
+  python3 tools/actualizar.py --marca MARCA importar --creativos F [...] --videos F [...] --imagenes F [...]
+  python3 tools/actualizar.py --marca MARCA construir --hoy AAAA-MM-DD
 
 Cada archivo F puede ser la salida tal cual de una herramienta de Meta Ads
 (JSON con "ad_entities", "ad_creatives", "ad_videos" o "ad_images", o la lista
@@ -17,8 +17,18 @@ Ver tools/ACTUALIZAR.md para el procedimiento completo.
 import argparse, collections, datetime, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EST = os.path.join(ROOT, "tools", "estado")
-BR = "hidalgo-tours"
+EST_BASE = os.path.join(ROOT, "tools", "estado")
+EST = BR = None  # se fijan con --marca
+
+# Marcas del reporte, en el orden del selector. "cuenta" = ad account de Meta Ads.
+MARCAS = [
+    dict(key="hidalgo-tours", name="Hidalgo Tours", account="HIDALGO TOURS BM", account_id="892497585448594"),
+    dict(key="palacio-de-sal", name="Palacio de Sal", account="PALACIO DE SAL BM", account_id="749657223880964"),
+    dict(key="jardines-de-uyuni", name="Jardines de Uyuni", account="JARDINES DE UYUNI BM", account_id="191158017414931"),
+    dict(key="tika", name="TIKA", account="TIKA BM", account_id="1336307253755603"),
+    dict(key="mallku-cueva", name="Mallku Cueva", account="MALLKU CUEVA", account_id="648317431010924"),
+    dict(key="suenos-y-leyendas", name="Sueños y Leyendas", account="SUEÑOS Y LEYENDAS BOLIVIA", account_id="1257437926163453"),
+]
 MES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"]
 
 def jload(name, default):
@@ -152,7 +162,7 @@ IND = {"actions:onsite_conversion.messaging_conversation_started_7d": ("conv", "
 OBJ = {"OUTCOME_LEADS": "Clientes potenciales", "OUTCOME_SALES": "Ventas", "OUTCOME_AWARENESS": "Reconocimiento",
        "OUTCOME_ENGAGEMENT": "Interacción", "OUTCOME_TRAFFIC": "Tráfico"}
 def rtype(ind): return IND.get(ind, ("none", "Resultados"))
-def short(n): return re.sub(r"^HC_(HT_)?", "", n or "")
+def short(n): return re.sub(r"^HC_([A-Z]{2,4}_)?", "", n or "")
 
 def construir(a):
     hoy = datetime.date.fromisoformat(a.hoy); ayer = hoy - datetime.timedelta(days=1)
@@ -194,7 +204,8 @@ def construir(a):
     def thumb_url(cid):
         c = cre.get(cid) or {}
         u = medios["videos"].get(c.get("video")) if c.get("video") else medios["images"].get(c.get("hash")) if c.get("hash") else None
-        return u or c.get("thumb64")
+        urls = [x for x in (u, c.get("thumb64")) if x]
+        return (urls[0] if len(urls) == 1 else urls) if urls else None
     def link(cid):
         p = (cre.get(cid) or {}).get("story")
         if p and "_" in p: pg, post = p.split("_", 1); return f"https://www.facebook.com/{pg}/posts/{post}"
@@ -204,7 +215,7 @@ def construir(a):
     tot = collections.defaultdict(float)
     for r in filas: tot[r["ad_id"]] += r["spend"]
     pieces = {}
-    for aid in {r["ad_id"] for r in filas if tot[r["ad_id"]] >= 10}:
+    for aid in sorted({r["ad_id"] for r in filas if tot[r["ad_id"]] >= 10}):
         ad = A.get(aid)
         if not ad or not ad.get("created_time"): continue
         c = cre.get(ad["creative_id"], {})
@@ -246,32 +257,45 @@ def construir(a):
         obj = dict(key=m, label=label, start=f"{m}-01", end=end.isoformat(), partial=partial,
                    campaigns=sorted(cs.values(), key=lambda c: -sum(v["spend"] for v in c["countries"].values())), ads=ads)
         open(os.path.join(out, f"{m}.js"), "w", encoding="utf-8").write(
-            f"// Hidalgo Tours · {label}. Generado desde Meta Ads.\n(window.RPT = window.RPT || {{}})[\"{BR}/{m}\"] = " + json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + ";\n")
+            f"// {NOMBRE} · {label}. Generado desde Meta Ads.\n(window.RPT = window.RPT || {{}})[\"{BR}/{m}\"] = " + json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + ";\n")
         periods.append(dict(key=m, label=label, partial=partial, file=f"data/{BR}/{m}.js"))
     open(os.path.join(out, "piezas.js"), "w", encoding="utf-8").write(
-        f"// Hidalgo Tours · piezas (estado al {ayer.isoformat()}).\n(window.RPT = window.RPT || {{}})[\"{BR}/piezas\"] = " + json.dumps(pieces, ensure_ascii=False, separators=(",", ":")) + ";\n")
-    man = {p["creative_id"]: thumb_url(p["creative_id"]) for p in pieces.values() if thumb_url(p["creative_id"])}
+        f"// {NOMBRE} · piezas (estado al {ayer.isoformat()}).\n(window.RPT = window.RPT || {{}})[\"{BR}/piezas\"] = " + json.dumps(pieces, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    man = dict(sorted((p["creative_id"], thumb_url(p["creative_id"])) for p in pieces.values() if thumb_url(p["creative_id"])))
     json.dump({"brand": BR, "generated": hoy.isoformat(), "images": man}, open(os.path.join(out, "miniaturas.json"), "w", encoding="utf-8"), indent=0)
     completos = [p["key"] for p in periods if not p["partial"]]
-    idx = dict(updated=hoy.isoformat(), default=BR, brands=[
-        dict(key=BR, name="Hidalgo Tours", account="HIDALGO TOURS BM", account_id="892497585448594", currency="BOB",
-             periods=list(reversed(periods)), default_period=completos[-1] if completos else periods[-1]["key"], pieces=f"data/{BR}/piezas.js"),
-        dict(key="palacio-de-sal", name="Palacio de Sal", soon=True), dict(key="jardines-de-uyuni", name="Jardines de Uyuni", soon=True),
-        dict(key="tika", name="TIKA", soon=True), dict(key="mallku-cueva", name="Mallku Cueva", soon=True),
-        dict(key="suenos-y-leyendas", name="Sueños y Leyendas", soon=True)])
-    open(os.path.join(ROOT, "data", "marcas.js"), "w", encoding="utf-8").write(
-        "// Índice de marcas y períodos del reporte.\nwindow.RPT_INDEX = " + json.dumps(idx, ensure_ascii=False, indent=1) + ";\n")
+    jsave("indice.json", dict(updated=hoy.isoformat(), periods=list(reversed(periods)),
+                              default_period=completos[-1] if completos else periods[-1]["key"]))
+    escribir_indice(hoy)
     # control: totales por mes
     for p in periods[-2:]:
         s = sum(r["spend"] for r in campanas if r["month"] == p["key"]); s2 = sum(r["spend"] for r in filas if r["month"] == p["key"])
         print(f"{p['label']}: campañas Bs {s:,.2f} · anuncios Bs {s2:,.2f} ({(s2/s*100 if s else 0):.0f}% cubierto)")
     print(f"Piezas: {len(pieces)} · miniaturas en manifiesto: {len(man)}")
 
+def escribir_indice(hoy):
+    brands = []
+    for m in MARCAS:
+        p = os.path.join(EST_BASE, m["key"], "indice.json")
+        if os.path.exists(p):
+            ix = json.load(open(p, encoding="utf-8"))
+            brands.append(dict(key=m["key"], name=m["name"], account=m["account"], account_id=m["account_id"], currency="BOB",
+                               periods=ix["periods"], default_period=ix["default_period"], pieces=f"data/{m['key']}/piezas.js"))
+        else:
+            brands.append(dict(key=m["key"], name=m["name"], soon=True))
+    idx = dict(updated=hoy.isoformat(), default=MARCAS[0]["key"], brands=brands)
+    open(os.path.join(ROOT, "data", "marcas.js"), "w", encoding="utf-8").write(
+        "// Índice de marcas y períodos del reporte.\nwindow.RPT_INDEX = " + json.dumps(idx, ensure_ascii=False, indent=1) + ";\n")
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest="cmd", required=True)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--marca", required=True, choices=[m["key"] for m in MARCAS])
+    sp = ap.add_subparsers(dest="cmd", required=True)
     i = sp.add_parser("importar")
     for k in ("campanas", "anuncios", "semana", "activos", "creativos", "videos", "imagenes"): i.add_argument("--" + k, nargs="+")
     sp.add_parser("faltantes")
     c = sp.add_parser("construir"); c.add_argument("--hoy", required=True)
     a = ap.parse_args()
+    BR = a.marca; NOMBRE = next(m["name"] for m in MARCAS if m["key"] == BR)
+    EST = os.path.join(EST_BASE, BR); os.makedirs(EST, exist_ok=True)
     {"importar": importar, "faltantes": faltantes, "construir": construir}[a.cmd](a)

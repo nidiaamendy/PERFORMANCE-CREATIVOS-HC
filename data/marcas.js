@@ -65,12 +65,120 @@ window.RPT_INDEX = {
   {
    "key": "palacio-de-sal",
    "name": "Palacio de Sal",
-   "soon": true
+   "account": "PALACIO DE SAL BM",
+   "account_id": "749657223880964",
+   "currency": "BOB",
+   "periods": [
+    {
+     "key": "2026-12",
+     "label": "Diciembre 2026 (al 13)",
+     "partial": true,
+     "file": "data/palacio-de-sal/2026-12.js"
+    },
+    {
+     "key": "2026-11",
+     "label": "Noviembre 2026",
+     "partial": false,
+     "file": "data/palacio-de-sal/2026-11.js"
+    },
+    {
+     "key": "2026-10",
+     "label": "Octubre 2026",
+     "partial": false,
+     "file": "data/palacio-de-sal/2026-10.js"
+    },
+    {
+     "key": "2026-09",
+     "label": "Septiembre 2026",
+     "partial": false,
+     "file": "data/palacio-de-sal/2026-09.js"
+    },
+    {
+     "key": "2026-08",
+     "label": "Agosto 2026",
+     "partial": false,
+     "file": "data/palacio-de-sal/2026-08.js"
+    },
+    {
+     "key": "2026-07",
+     "label": "Julio 2026",
+     "partial": false,
+     "file": "data/palacio-de-sal/2026-07.js"
+    },
+    {
+     "key": "2026-06",
+     "label": "Junio 2026",
+     "partial": false,
+     "file": "data/palacio-de-sal/2026-06.js"
+    },
+    {
+     "key": "2026-05",
+     "label": "Mayo 2026",
+     "partial": false,
+     "file": "data/palacio-de-sal/2026-05.js"
+    }
+   ],
+   "default_period": "2026-11",
+   "pieces": "data/palacio-de-sal/piezas.js"
   },
   {
    "key": "jardines-de-uyuni",
    "name": "Jardines de Uyuni",
-   "soon": true
+   "account": "JARDINES DE UYUNI BM",
+   "account_id": "191158017414931",
+   "currency": "BOB",
+   "periods": [
+    {
+     "key": "2026-12",
+     "label": "Diciembre 2026 (al 13)",
+     "partial": true,
+     "file": "data/jardines-de-uyuni/2026-12.js"
+    },
+    {
+     "key": "2026-11",
+     "label": "Noviembre 2026",
+     "partial": false,
+     "file": "data/jardines-de-uyuni/2026-11.js"
+    },
+    {
+     "key": "2026-10",
+     "label": "Octubre 2026",
+     "partial": false,
+     "file": "data/jardines-de-uyuni/2026-10.js"
+    },
+    {
+     "key": "2026-09",
+     "label": "Septiembre 2026",
+     "partial": false,
+     "file": "data/jardines-de-uyuni/2026-09.js"
+    },
+    {
+     "key": "2026-08",
+     "label": "Agosto 2026",
+     "partial": false,
+     "file": "data/jardines-de-uyuni/2026-08.js"
+    },
+    {
+     "key": "2026-07",
+     "label": "Julio 2026",
+     "partial": false,
+     "file": "data/jardines-de-uyuni/2026-07.js"
+    },
+    {
+     "key": "2026-06",
+     "label": "Junio 2026",
+     "partial": false,
+     "file": "data/jardines-de-uyuni/2026-06.js"
+    },
+    {
+     "key": "2026-05",
+     "label": "Mayo 2026",
+     "partial": false,
+     "file": "data/jardines-de-uyuni/2026-05.js"
+    }
+   ],
+   "default_period": "2026-11",
+   "pieces": "data/jardines-de-uyuni/piezas.js"
   },
   {
    "key": "tika",
