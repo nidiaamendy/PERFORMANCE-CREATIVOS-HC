@@ -36,8 +36,15 @@ a{color:var(--sky-2);font-weight:600}
 [data-marca="mallku-cueva"]{--hero:#3F3A35}
 [data-marca="suenos-y-leyendas"]{--hero:#352C6B}
 .hero{background:var(--hero);transition:background-color .4s ease;color:#fff;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;opacity:.07;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64l28 16v32M28 64L0 80v32' fill='none' stroke='%23fff' stroke-width='1'/%3E%3C/svg%3E");}
+.hero{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64l28 16v32M28 64L0 80v32' fill='none' stroke='%23fff' stroke-width='1'/%3E%3C/svg%3E");--pat-size:56px 97px;--pat-repeat:repeat;--pat-pos:0 0;--pat-op:.07}
+/* Gráfica complementaria de cada marca, tomada de su manual (assets/marcas/<marca>/patron.png) */
+[data-marca="hidalgo-tours"] .hero{--pat:url("assets/marcas/hidalgo-tours/patron.png");--pat-size:min(380px,30vw) auto;--pat-repeat:no-repeat;--pat-pos:right max(28px,calc((100vw - 1200px)/2 + 28px)) bottom 40px;--pat-op:.3}
+@media (max-width:900px){[data-marca="hidalgo-tours"] .hero{--pat-op:0}}
+[data-marca="palacio-de-sal"] .hero{--pat:url("assets/marcas/palacio-de-sal/patron.png");--pat-size:auto 300px;--pat-repeat:repeat;--pat-pos:left -40px top -20px;--pat-op:.16}
+[data-marca="jardines-de-uyuni"] .hero{--pat:url("assets/marcas/jardines-de-uyuni/patron.png");--pat-size:96px auto;--pat-repeat:repeat;--pat-pos:0 0;--pat-op:.09}
+.hero::before{content:"";position:absolute;inset:0;opacity:var(--pat-op);
+  background-image:var(--pat);background-size:var(--pat-size);background-repeat:var(--pat-repeat);background-position:var(--pat-pos);
+  -webkit-mask-image:linear-gradient(to right,rgba(0,0,0,.45),#000 65%);mask-image:linear-gradient(to right,rgba(0,0,0,.45),#000 65%);}
 .hero .wrap{position:relative;padding-top:26px;padding-bottom:0}
 .bar{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
 .who{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.01em}

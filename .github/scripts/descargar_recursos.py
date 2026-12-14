@@ -16,7 +16,8 @@ for marca, files in cfg.items():
             continue
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            open(path, "wb").write(urllib.request.urlopen(req, timeout=60).read())
+            data = urllib.request.urlopen(req, timeout=60).read()
+            open(path, "wb").write(data)
             ok += 1
         except Exception as e:
             print(f"No se pudo descargar {marca}/{name}: {e}")
