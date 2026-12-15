@@ -1,6 +1,6 @@
 // Índice de marcas y períodos del reporte.
 window.RPT_INDEX = {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "default": "hidalgo-tours",
  "brands": [
   {
@@ -12,7 +12,7 @@ window.RPT_INDEX = {
    "periods": [
     {
      "key": "2026-12",
-     "label": "Diciembre 2026 (al 13)",
+     "label": "Diciembre 2026 (al 14)",
      "partial": true,
      "file": "data/hidalgo-tours/2026-12.js"
     },
@@ -71,7 +71,7 @@ window.RPT_INDEX = {
    "periods": [
     {
      "key": "2026-12",
-     "label": "Diciembre 2026 (al 13)",
+     "label": "Diciembre 2026 (al 14)",
      "partial": true,
      "file": "data/palacio-de-sal/2026-12.js"
     },
@@ -130,7 +130,7 @@ window.RPT_INDEX = {
    "periods": [
     {
      "key": "2026-12",
-     "label": "Diciembre 2026 (al 13)",
+     "label": "Diciembre 2026 (al 14)",
      "partial": true,
      "file": "data/jardines-de-uyuni/2026-12.js"
     },
