@@ -14,5 +14,13 @@
   "grafico.jpg": "https://manual.jardinesdeuyuni.com/wp-content/uploads/2020/06/patterns.jpg",
   "logo-blanco.png": "https://manual.jardinesdeuyuni.com/wp-content/uploads/2020/05/JDU_IDENTIFICADOR_B_NEG_2.png",
   "logo-blanco-a.png": "https://manual.jardinesdeuyuni.com/wp-content/uploads/2020/05/JDU_IDENTIFICADOR_A_NEG_2.png"
+ },
+ "tika": {
+  "patron-01.jpg": "https://manual.tika.com.bo/wp-content/uploads/2020/06/TILA_Patterns-01.jpg",
+  "patron-02.jpg": "https://manual.tika.com.bo/wp-content/uploads/2020/06/TILA_Patterns-02.jpg",
+  "patron-03.jpg": "https://manual.tika.com.bo/wp-content/uploads/2020/06/TILA_Patterns-03.jpg",
+  "patron-04.jpg": "https://manual.tika.com.bo/wp-content/uploads/2020/06/TILA_Patterns-04.jpg",
+  "elementos.jpg": "https://manual.tika.com.bo/wp-content/uploads/2020/06/Elementos.jpg",
+  "logo-blanco.png": "https://manual.tika.com.bo/wp-content/uploads/2020/05/Tika_Identificador_b.png"
  }
 }

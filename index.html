@@ -32,7 +32,7 @@ a{color:var(--sky-2);font-weight:600}
 [data-marca="hidalgo-tours"]{--hero:#000000}      /* Negro Hidalgo, Pantone Black 6C */
 [data-marca="palacio-de-sal"]{--hero:#921E30}     /* Pantone 187 C */
 [data-marca="jardines-de-uyuni"]{--hero:#006763}  /* Verde Uyuni, Pantone 7719 C */
-[data-marca="tika"]{--hero:#8A3A1C}
+[data-marca="tika"]{--hero:#553528}               /* Marrón Tika, Pantone 7596 C */
 [data-marca="mallku-cueva"]{--hero:#3F3A35}
 [data-marca="suenos-y-leyendas"]{--hero:#352C6B}
 .hero{background:var(--hero);transition:background-color .4s ease;color:#fff;position:relative;overflow:hidden}
@@ -231,7 +231,7 @@ function sumC(o){const t={spend:0,res:0,imp:0,reach:0,clicks:0};for(const v of O
 function campTot(c,cc){return cc==="ALL"?sumC(c.countries):(c.countries[cc]||{spend:0,res:0,imp:0,reach:0,clicks:0});}
 
 const fb=document.getElementById("f-brand"), fp=document.getElementById("f-period");
-fb.innerHTML=IDX.brands.map(b=>`<option value="${b.key}"${b.soon?" disabled":""}>${esc(b.name)}${b.soon?" (pronto)":""}</option>`).join("");
+fb.innerHTML=IDX.brands.map(b=>`<option value="${b.key}"${b.soon?" disabled":""}>${esc(b.name)}${b.soon?" · próximamente":""}</option>`).join("");
 fb.onchange=()=>{S.brand=fb.value;S.camp=null;S.country="ALL";start();};
 fp.onchange=()=>{S.period=fp.value;S.limit=12;start();};
 

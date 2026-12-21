@@ -10,6 +10,8 @@ Marcas activas en el reporte (hacer los pasos 1 a 3 **para cada una**, una despu
 | `hidalgo-tours` | HIDALGO TOURS BM | 892497585448594 |
 | `palacio-de-sal` | PALACIO DE SAL BM | 749657223880964 |
 | `jardines-de-uyuni` | JARDINES DE UYUNI BM | 191158017414931 |
+| `tika` | TIKA BM | 1336307253755603 |
+| `suenos-y-leyendas` | SUEÑOS Y LEYENDAS BOLIVIA | 1257437926163453 |
 
 La lista completa de marcas está en `MARCAS` dentro de `tools/actualizar.py`; una marca entra al reporte
 la primera vez que se construye (se crea `tools/estado/<marca>/`).

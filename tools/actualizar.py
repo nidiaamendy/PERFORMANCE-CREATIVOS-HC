@@ -135,7 +135,9 @@ def importar(a):
                 elif ld.get("child_attachments"):
                     ch = ld["child_attachments"][0]; v = ch.get("video_id"); h = None if v else ch.get("image_hash")
                 elif c.get("video_id"): v = c["video_id"]
+                img = (oss.get("video_data") or {}).get("image_url")
                 cre[c["id"]] = dict(format=fmt, dynamic=dyn, story=c.get("effective_object_story_id"), video=v, hash=h, thumb64=c.get("thumbnail_url"))
+                if img: cre[c["id"]]["img"] = img
         print(f"Creativos: {len(cre)}")
     for f in (a.videos or []):
         for x in leer(f): medios["videos"][x["id"]] = x.get("picture")
@@ -151,7 +153,7 @@ def faltantes(_a):
     anuncios = jload("anuncios.json", [])
     usados = {x["creative_id"] for x in filas if x.get("creative_id")} | {x["creative_id"] for x in anuncios if x.get("creative_id") and x.get("effective_status") == "ACTIVE"}
     falta_c = sorted(c for c in usados if c not in cre)
-    falta_v = sorted({c["video"] for c in cre.values() if c.get("video") and c["video"] not in medios["videos"]})
+    falta_v = sorted({c["video"] for c in cre.values() if c.get("video") and not c.get("img") and c["video"] not in medios["videos"]})
     falta_i = sorted({c["hash"] for c in cre.values() if c.get("hash") and c["hash"] not in medios["images"]})
     print(json.dumps({"creativos": falta_c, "videos": falta_v, "imagenes": falta_i}, indent=1))
 
@@ -204,7 +206,7 @@ def construir(a):
     def thumb_url(cid):
         c = cre.get(cid) or {}
         u = medios["videos"].get(c.get("video")) if c.get("video") else medios["images"].get(c.get("hash")) if c.get("hash") else None
-        urls = [x for x in (u, c.get("thumb64")) if x]
+        urls = [x for x in (u, c.get("img"), c.get("thumb64")) if x]
         return (urls[0] if len(urls) == 1 else urls) if urls else None
     def link(cid):
         p = (cre.get(cid) or {}).get("story")

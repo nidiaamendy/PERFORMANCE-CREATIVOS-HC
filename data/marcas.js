@@ -183,7 +183,61 @@ window.RPT_INDEX = {
   {
    "key": "tika",
    "name": "TIKA",
-   "soon": true
+   "account": "TIKA BM",
+   "account_id": "1336307253755603",
+   "currency": "BOB",
+   "periods": [
+    {
+     "key": "2026-12",
+     "label": "Diciembre 2026 (al 20)",
+     "partial": true,
+     "file": "data/tika/2026-12.js"
+    },
+    {
+     "key": "2026-11",
+     "label": "Noviembre 2026",
+     "partial": false,
+     "file": "data/tika/2026-11.js"
+    },
+    {
+     "key": "2026-10",
+     "label": "Octubre 2026",
+     "partial": false,
+     "file": "data/tika/2026-10.js"
+    },
+    {
+     "key": "2026-09",
+     "label": "Septiembre 2026",
+     "partial": false,
+     "file": "data/tika/2026-09.js"
+    },
+    {
+     "key": "2026-08",
+     "label": "Agosto 2026",
+     "partial": false,
+     "file": "data/tika/2026-08.js"
+    },
+    {
+     "key": "2026-07",
+     "label": "Julio 2026",
+     "partial": false,
+     "file": "data/tika/2026-07.js"
+    },
+    {
+     "key": "2026-06",
+     "label": "Junio 2026",
+     "partial": false,
+     "file": "data/tika/2026-06.js"
+    },
+    {
+     "key": "2026-05",
+     "label": "Mayo 2026",
+     "partial": false,
+     "file": "data/tika/2026-05.js"
+    }
+   ],
+   "default_period": "2026-11",
+   "pieces": "data/tika/piezas.js"
   },
   {
    "key": "mallku-cueva",
@@ -193,7 +247,61 @@ window.RPT_INDEX = {
   {
    "key": "suenos-y-leyendas",
    "name": "Sueños y Leyendas",
-   "soon": true
+   "account": "SUEÑOS Y LEYENDAS BOLIVIA",
+   "account_id": "1257437926163453",
+   "currency": "BOB",
+   "periods": [
+    {
+     "key": "2026-12",
+     "label": "Diciembre 2026 (al 20)",
+     "partial": true,
+     "file": "data/suenos-y-leyendas/2026-12.js"
+    },
+    {
+     "key": "2026-11",
+     "label": "Noviembre 2026",
+     "partial": false,
+     "file": "data/suenos-y-leyendas/2026-11.js"
+    },
+    {
+     "key": "2026-10",
+     "label": "Octubre 2026",
+     "partial": false,
+     "file": "data/suenos-y-leyendas/2026-10.js"
+    },
+    {
+     "key": "2026-09",
+     "label": "Septiembre 2026",
+     "partial": false,
+     "file": "data/suenos-y-leyendas/2026-09.js"
+    },
+    {
+     "key": "2026-08",
+     "label": "Agosto 2026",
+     "partial": false,
+     "file": "data/suenos-y-leyendas/2026-08.js"
+    },
+    {
+     "key": "2026-07",
+     "label": "Julio 2026",
+     "partial": false,
+     "file": "data/suenos-y-leyendas/2026-07.js"
+    },
+    {
+     "key": "2026-06",
+     "label": "Junio 2026",
+     "partial": false,
+     "file": "data/suenos-y-leyendas/2026-06.js"
+    },
+    {
+     "key": "2026-05",
+     "label": "Mayo 2026",
+     "partial": false,
+     "file": "data/suenos-y-leyendas/2026-05.js"
+    }
+   ],
+   "default_period": "2026-11",
+   "pieces": "data/suenos-y-leyendas/piezas.js"
   }
  ]
 };
