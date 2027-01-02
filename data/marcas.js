@@ -1,6 +1,6 @@
 // Índice de marcas y períodos del reporte.
 window.RPT_INDEX = {
- "updated": "2026-12-27",
+ "updated": "2027-01-02",
  "default": "hidalgo-tours",
  "brands": [
   {
@@ -11,9 +11,15 @@ window.RPT_INDEX = {
    "currency": "BOB",
    "periods": [
     {
-     "key": "2026-12",
-     "label": "Diciembre 2026 (al 26)",
+     "key": "2027-01",
+     "label": "Enero 2027 (al 1)",
      "partial": true,
+     "file": "data/hidalgo-tours/2027-01.js"
+    },
+    {
+     "key": "2026-12",
+     "label": "Diciembre 2026",
+     "partial": false,
      "file": "data/hidalgo-tours/2026-12.js"
     },
     {
@@ -59,7 +65,7 @@ window.RPT_INDEX = {
      "file": "data/hidalgo-tours/2026-05.js"
     }
    ],
-   "default_period": "2026-11",
+   "default_period": "2026-12",
    "pieces": "data/hidalgo-tours/piezas.js"
   },
   {
@@ -70,9 +76,15 @@ window.RPT_INDEX = {
    "currency": "BOB",
    "periods": [
     {
-     "key": "2026-12",
-     "label": "Diciembre 2026 (al 26)",
+     "key": "2027-01",
+     "label": "Enero 2027 (al 1)",
      "partial": true,
+     "file": "data/palacio-de-sal/2027-01.js"
+    },
+    {
+     "key": "2026-12",
+     "label": "Diciembre 2026",
+     "partial": false,
      "file": "data/palacio-de-sal/2026-12.js"
     },
     {
@@ -118,7 +130,7 @@ window.RPT_INDEX = {
      "file": "data/palacio-de-sal/2026-05.js"
     }
    ],
-   "default_period": "2026-11",
+   "default_period": "2026-12",
    "pieces": "data/palacio-de-sal/piezas.js"
   },
   {
@@ -129,9 +141,15 @@ window.RPT_INDEX = {
    "currency": "BOB",
    "periods": [
     {
-     "key": "2026-12",
-     "label": "Diciembre 2026 (al 26)",
+     "key": "2027-01",
+     "label": "Enero 2027 (al 1)",
      "partial": true,
+     "file": "data/jardines-de-uyuni/2027-01.js"
+    },
+    {
+     "key": "2026-12",
+     "label": "Diciembre 2026",
+     "partial": false,
      "file": "data/jardines-de-uyuni/2026-12.js"
     },
     {
@@ -177,7 +195,7 @@ window.RPT_INDEX = {
      "file": "data/jardines-de-uyuni/2026-05.js"
     }
    ],
-   "default_period": "2026-11",
+   "default_period": "2026-12",
    "pieces": "data/jardines-de-uyuni/piezas.js"
   },
   {
@@ -188,9 +206,15 @@ window.RPT_INDEX = {
    "currency": "BOB",
    "periods": [
     {
-     "key": "2026-12",
-     "label": "Diciembre 2026 (al 26)",
+     "key": "2027-01",
+     "label": "Enero 2027 (al 1)",
      "partial": true,
+     "file": "data/tika/2027-01.js"
+    },
+    {
+     "key": "2026-12",
+     "label": "Diciembre 2026",
+     "partial": false,
      "file": "data/tika/2026-12.js"
     },
     {
@@ -236,7 +260,7 @@ window.RPT_INDEX = {
      "file": "data/tika/2026-05.js"
     }
    ],
-   "default_period": "2026-11",
+   "default_period": "2026-12",
    "pieces": "data/tika/piezas.js"
   },
   {
@@ -252,9 +276,15 @@ window.RPT_INDEX = {
    "currency": "BOB",
    "periods": [
     {
-     "key": "2026-12",
-     "label": "Diciembre 2026 (al 26)",
+     "key": "2027-01",
+     "label": "Enero 2027 (al 1)",
      "partial": true,
+     "file": "data/suenos-y-leyendas/2027-01.js"
+    },
+    {
+     "key": "2026-12",
+     "label": "Diciembre 2026",
+     "partial": false,
      "file": "data/suenos-y-leyendas/2026-12.js"
     },
     {
@@ -300,7 +330,7 @@ window.RPT_INDEX = {
      "file": "data/suenos-y-leyendas/2026-05.js"
     }
    ],
-   "default_period": "2026-11",
+   "default_period": "2026-12",
    "pieces": "data/suenos-y-leyendas/piezas.js"
   }
  ]
